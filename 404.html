@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Connection Lost | απ AlphaPi — Alexandros Papaspyrou</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #11151d;
+      --surface-elevated: #161b26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.3);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: pulse-red 1.8s infinite;
+    }
+
+    @keyframes pulse-red {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .error-code {
+      font-family: var(--font-mono);
+      font-size: clamp(3.5rem, 10vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .error-code span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    .description {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 60ch;
+      margin-bottom: 2rem;
+    }
+
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .terminal-header {
+      background: var(--surface-elevated);
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .terminal-dots i:first-child { background: rgba(239, 68, 68, 0.65); }
+    .terminal-dots i:nth-child(2) { background: rgba(245, 158, 11, 0.65); }
+    .terminal-dots i:last-child { background: rgba(16, 185, 129, 0.65); }
+
+    .terminal-body {
+      padding: 1.15rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .log-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .log-time { color: var(--text-muted); }
+    .log-ok { color: var(--accent-emerald); }
+    .log-warn { color: var(--accent-amber); }
+    .log-err { color: var(--accent-red); }
+    .log-path { color: var(--accent-cyan); word-break: break-all; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #05080d;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--surface-elevated);
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .telemetry-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .telemetry-meta .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="https://alexandroshub.github.io/@2027/" class="brand">
+      <span class="brand-mark">απ</span>
+      <span>AlphaPi</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="https://alexandroshub.github.io/@2027/#systems">Systems</a></li>
+      <li><a href="https://alexandroshub.github.io/@2027/#services">Services</a></li>
+      <li><a href="https://alexandroshub.github.io/@2027/#insights">Insights</a></li>
+      <li><a href="https://alexandroshub.github.io/@2027/#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="status-badge">
+      <span class="pulse-dot"></span>
+      <span>Connection Lost · Node Unreachable</span>
+    </div>
+
+    <div class="error-code">
+      404 <span>// ERR_ENDPOINT_OFFLINE</span>
+    </div>
+
+    <h1>Telemetry dropped. This <em>node</em> isn't in the control loop.</h1>
+    <p class="description">
+      The requested endpoint failed to respond—either the route was decommissioned, a packet dropped in transit, or the coordinates don't exist in this system.
+    </p>
+
+    <div class="terminal" role="region" aria-label="System Diagnostic Output">
+      <div class="terminal-header">
+        <div class="terminal-dots"><i></i><i></i><i></i></div>
+        <span>alphapi-sysdiag · ttyUSB0</span>
+        <span id="latency-readout">RTT: TIMEOUT</span>
+      </div>
+      <div class="terminal-body" id="terminal-log">
+        <div class="log-line">
+          <span class="log-time">[00:00.014]</span>
+          <span class="log-ok">[OK]</span>
+          <span>Core control loop initialized (Athens, GR)</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">[00:00.089]</span>
+          <span>Querying endpoint: <span class="log-path" id="requested-path">/unknown</span></span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">[00:01.204]</span>
+          <span class="log-warn">[WARN]</span>
+          <span>No ACK received from target sensor/route after 3 retries</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">[00:01.205]</span>
+          <span class="log-err">[FAULT]</span>
+          <span>404_NODE_NOT_FOUND — Halting navigation to prevent drift</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="https://alexandroshub.github.io/@2027/" class="btn btn-primary">
+        ← Return to Base
+      </a>
+      <button type="button" class="btn btn-secondary" id="ping-btn">
+        ↻ Re-ping Node
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <span>Alexandros Papaspyrou · IoT · AI · Robotics</span>
+    <div class="telemetry-meta">
+      <span class="online-dot"></span>
+      <span>Main Hub Online · Athens, GR</span>
+    </div>
+  </footer>
+
+  <script>
+    const pathEl = document.getElementById('requested-path');
+    if (pathEl) {
+      pathEl.textContent = window.location.pathname + window.location.search;
+    }
+
+    const pingBtn = document.getElementById('ping-btn');
+    const terminalLog = document.getElementById('terminal-log');
+    const latencyReadout = document.getElementById('latency-readout');
+    let pingCount = 0;
+
+    pingBtn.addEventListener('click', () => {
+      pingCount++;
+      pingBtn.disabled = true;
+      pingBtn.textContent = 'Pinging bus...';
+      latencyReadout.textContent = 'RTT: PROBING...';
+
+      const now = new Date();
+      const stamp = now.toTimeString().split(' ')[0];
+
+      const probingLine = document.createElement('div');
+      probingLine.className = 'log-line';
+      probingLine.innerHTML = `<span class="log-time">[${stamp}]</span><span>[PROBE #${pingCount}] Sweeping ultrasonic &amp; HTTP bus for <span class="log-path">${window.location.pathname}</span>...</span>`;
+      terminalLog.appendChild(probingLine);
+
+      setTimeout(() => {
+        const resultLine = document.createElement('div');
+        resultLine.className = 'log-line';
+        resultLine.innerHTML = `<span class="log-time">[${stamp}]</span><span class="log-err">[TIMEOUT]</span><span>0 packets returned. Fallback route ready at <strong>/@2027/</strong>.</span>`;
+        terminalLog.appendChild(resultLine);
+
+        latencyReadout.textContent = 'RTT: TIMEOUT';
+        pingBtn.disabled = false;
+        pingBtn.textContent = '↻ Re-ping Node';
+      }, 650);
+    });
+  </script>
+</body>
+</html>
+
